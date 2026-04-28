@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALGO PARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css" />
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="deco-lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="home-scene" id="homeScene">
+
+    <div class="banner-lights">
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+    <div class="park-gate">
+
+      <div class="gate-tower left">
+        <div class="tower-top"></div>
+        <div class="tower-body">
+          <div class="tower-window"></div>
+        </div>
+      </div>
+
+      <div class="gate-center">
+        <div class="gate-arch">
+          <div class="title-wrapper">
+            <div class="title-sub">WELCOME TO</div>
+            <div class="title-main">
+              <span class="t-a">A</span><span class="t-l">L</span><span class="t-g">G</span><span class="t-o">O</span>
+              <span class="t-space">&nbsp;</span>
+              <span class="t-p">P</span><span class="t-a2">A</span><span class="t-r">R</span><span class="t-k">K</span>
+            </div>
+            <div class="title-tagline">✨ Where Algorithms Come Alive! ✨</div>
+          </div>
+        </div>
+
+        <div class="ferris-wheel">
+          <div class="wheel-rim">
+            <div class="spoke s1"></div>
+            <div class="spoke s2"></div>
+            <div class="spoke s3"></div>
+            <div class="spoke s4"></div>
+            <div class="gondola g1"></div>
+            <div class="gondola g2"></div>
+            <div class="gondola g3"></div>
+            <div class="gondola g4"></div>
+          </div>
+          <div class="wheel-center"></div>
+          <div class="wheel-pole"></div>
+        </div>
+
+        <div class="enter-area">
+          <button class="enter-btn" onclick="enterPark()">
+            <span class="btn-icon">🎡</span>
+            <span class="btn-text">ENTER THE PARK</span>
+            <span class="btn-icon">🎡</span>
+          </button>
+          <div class="enter-hint">Click to begin your algorithm adventure!</div>
+        </div>
+      </div>
+
+      <div class="gate-tower right">
+        <div class="tower-top"></div>
+        <div class="tower-body">
+          <div class="tower-window"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ground-strip">
+      <div class="crowd-text">
+        🎠 Sorting Rides &nbsp;·&nbsp; 🔍 Search Coasters &nbsp;·&nbsp;
+        🕸️ Graph Trails &nbsp;·&nbsp; 🏆 Arena Battles
+      </div>
+    </div>
+
+    <div class="banner-lights bottom">
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+  </div>
+
+  <div class="transition-overlay" id="transitionOverlay"></div>
+
+  <script src="src/scenes/HomeScene.js"></script>
+</body>
+</html>

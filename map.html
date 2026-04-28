@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALGO PARK — Park Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css"/>
+  <link rel="stylesheet" href="style/map.css"/>
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- TOP BAR -->
+  <div class="map-topbar">
+    <button class="back-btn" onclick="goBack()">← BACK TO GATE</button>
+    <div class="map-title">🗺️ ALGO PARK MAP</div>
+    <div class="map-subtitle">Pick a ride to begin!</div>
+  </div>
+
+  <!-- MAIN MAP -->
+  <div class="map-scene" id="mapScene">
+
+    <!-- ZONE GRID -->
+    <div class="zone-grid">
+
+      <!-- SORTING ZONE -->
+      <div class="zone-card" id="zone-sorting" onclick="openZone('sorting')">
+        <div class="zone-icon">🎢</div>
+        <div class="zone-name">SORTING<br>ZONE</div>
+        <div class="zone-desc">4 Rides Available</div>
+        <div class="zone-tag sorting-tag">SORTING</div>
+
+        <!-- RIDES (hidden until zone clicked) -->
+        <div class="ride-list" id="rides-sorting">
+          <div class="ride-item" onclick="goToRide(event,'bubble')">
+            <span class="ride-emoji">🫧</span>
+            <span class="ride-name">Bubble Sort</span>
+            <span class="ride-diff easy">Easy</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'insertion')">
+            <span class="ride-emoji">🃏</span>
+            <span class="ride-name">Insertion Sort</span>
+            <span class="ride-diff easy">Easy</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'merge')">
+            <span class="ride-emoji">🔀</span>
+            <span class="ride-name">Merge Sort</span>
+            <span class="ride-diff medium">Medium</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'quick')">
+            <span class="ride-emoji">⚡</span>
+            <span class="ride-name">Quick Sort</span>
+            <span class="ride-diff medium">Medium</span>
+          </div>
+          <button class="close-zone-btn" onclick="closeZone(event,'sorting')">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- SEARCHING ZONE -->
+      <div class="zone-card" id="zone-searching" onclick="openZone('searching')">
+        <div class="zone-icon">🔍</div>
+        <div class="zone-name">SEARCH<br>COASTERS</div>
+        <div class="zone-desc">2 Rides Available</div>
+        <div class="zone-tag searching-tag">SEARCHING</div>
+
+        <div class="ride-list" id="rides-searching">
+          <div class="ride-item" onclick="goToRide(event,'linear')">
+            <span class="ride-emoji">➡️</span>
+            <span class="ride-name">Linear Search</span>
+            <span class="ride-diff easy">Easy</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'binary')">
+            <span class="ride-emoji">🎯</span>
+            <span class="ride-name">Binary Search</span>
+            <span class="ride-diff easy">Easy</span>
+          </div>
+          <button class="close-zone-btn" onclick="closeZone(event,'searching')">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- GRAPH ZONE -->
+      <div class="zone-card" id="zone-graph" onclick="openZone('graph')">
+        <div class="zone-icon">🕸️</div>
+        <div class="zone-name">GRAPH<br>TRAILS</div>
+        <div class="zone-desc">3 Rides Available</div>
+        <div class="zone-tag graph-tag">GRAPHS</div>
+
+        <div class="ride-list" id="rides-graph">
+          <div class="ride-item" onclick="goToRide(event,'bfs')">
+            <span class="ride-emoji">🌊</span>
+            <span class="ride-name">BFS</span>
+            <span class="ride-diff medium">Medium</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'dfs')">
+            <span class="ride-emoji">🌀</span>
+            <span class="ride-name">DFS</span>
+            <span class="ride-diff medium">Medium</span>
+          </div>
+          <div class="ride-item" onclick="goToRide(event,'dijkstra')">
+            <span class="ride-emoji">🗺️</span>
+            <span class="ride-name">Dijkstra's</span>
+            <span class="ride-diff hard">Hard</span>
+          </div>
+          <button class="close-zone-btn" onclick="closeZone(event,'graph')">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- GAMING ARENA (full width) -->
+      <div class="zone-card arena-card" id="zone-arena" onclick="goToArena()">
+        <div class="arena-inner">
+          <div class="arena-left">
+            <div class="zone-icon">🏆</div>
+            <div class="zone-name">GAMING ARENA</div>
+            <div class="zone-desc">Race two algorithms head-to-head on the same dataset!</div>
+          </div>
+          <div class="arena-right">
+            <div class="arena-options">
+              <span class="arena-pill">⚔️ Sorting Battle</span>
+              <span class="arena-pill">🔦 Search Race</span>
+              <span class="arena-pill">🌐 Graph Duel</span>
+            </div>
+            <div class="arena-cta">TAP TO ENTER →</div>
+          </div>
+        </div>
+        <div class="arena-glow"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TRANSITION OVERLAY -->
+  <div class="transition-overlay" id="transitionOverlay"></div>
+
+  <script src="src/scenes/MapScene.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALGO PARK — Ride</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/main.css"/>
+  <link rel="stylesheet" href="style/ride.css"/>
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="ride-topbar">
+    <div class="topbar-left">
+      <button class="back-btn" onclick="goBack()">← MAP</button>
+      <button class="code-btn" onclick="openCodePanel()">&lt;/&gt; CODE</button>
+    </div>
+    <div class="ride-title-area">
+      <span id="rideEmoji" class="ride-emoji"></span>
+      <span id="rideNameText" class="ride-name-text"></span>
+      <span class="stability-badge" id="stabilityBadge"></span>
+    </div>
+    <div class="complexity-chips" id="complexityChips"></div>
+  </div>
+
+  <div class="canvas-wrapper" id="canvasWrapper">
+    <canvas id="vizCanvas"></canvas>
+    <div class="hud-overlay">
+      <div class="hud-stat">
+        <span class="hud-val" id="hudComparisons">0</span>
+        <span class="hud-label">Comparisons</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span class="hud-val" id="hudSwaps">0</span>
+        <span class="hud-label">Swaps</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span class="hud-val" id="hudSteps">0</span>
+        <span class="hud-label">Steps</span>
+      </div>
+    </div>
+    <div class="state-badge" id="stateBadge">⏳ Loading WASM…</div>
+  </div>
+
+  <div class="insight-bar">
+    <span class="insight-icon" id="insightIcon">💡</span>
+    <span class="insight-text" id="insightText">Enter numbers and click Visualize to begin!</span>
+  </div>
+
+  <div class="controls-bar">
+    <div class="input-group">
+      <input type="text" id="arrayInput" class="array-input" placeholder="e.g. 5, 3, 8, 1, 9, 2" maxlength="60"/>
+      <button class="random-btn" onclick="generateRandom()" title="Random">🎲</button>
+    </div>
+    <div class="input-group" id="targetGroup" style="display:none; max-width:140px;">
+      <input type="number" id="targetInput" class="array-input" placeholder="Target"/>
+    </div>
+    <div class="input-group" id="graphInputGroup" style="display:none; max-width:220px;">
+      <textarea id="graphInput" class="array-input graph-textarea" placeholder="nodes=6
+start=0
+0-1
+1-2
+2-3
+3-4
+4-5
+0-3"></textarea>
+    </div>
+    <button class="visualize-btn" id="vizBtn" onclick="startViz()" disabled>▶ VISUALIZE</button>
+    <div class="speed-group">
+      <span class="speed-label">🐢</span>
+      <input type="range" id="speedSlider" min="1" max="10" value="3" class="speed-slider"/>
+      <span class="speed-label">⚡</span>
+      <span class="speed-val" id="speedVal">3</span>
+    </div>
+    <button class="reset-btn" onclick="resetViz()" title="Reset">↺</button>
+  </div>
+
+  <div class="info-strip" id="infoStrip" onclick="openInfoPanel()">
+    <div class="info-desc" id="infoDesc">—</div>
+    <div class="info-expand-hint">📖 Click for full info</div>
+  </div>
+
+  <!-- CODE PANEL MODAL -->
+  <div class="modal-overlay" id="codePanelOverlay" onclick="closeCodePanel()">
+    <div class="modal-box code-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span id="codePanelTitle"></span>
+        <button class="modal-close" onclick="closeCodePanel()">✕</button>
+      </div>
+      <div class="lang-tabs">
+        <button class="lang-tab active" onclick="switchLang('cpp',this)">C++</button>
+        <button class="lang-tab" onclick="switchLang('c',this)">C</button>
+        <button class="lang-tab" onclick="switchLang('python',this)">Python</button>
+      </div>
+      <pre class="code-block" id="codeBlock"></pre>
+      <div class="code-note" id="codeNote"></div>
+      <div class="real-life" id="realLife"></div>
+    </div>
+  </div>
+
+  <!-- INFO PANEL MODAL -->
+  <div class="modal-overlay" id="infoPanelOverlay" onclick="closeInfoPanel()">
+    <div class="modal-box info-modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span>ℹ️ Algorithm Info</span>
+        <button class="modal-close" onclick="closeInfoPanel()">✕</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="transition-overlay" id="transitionOverlay"></div>
+
+  <script src="wasm/engine.js"></script>
+  <script src="src/scenes/RideScene.js"></script>
+</body>
+</html>
